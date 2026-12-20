@@ -20,44 +20,40 @@ Let the daily series be `D = {x_1,…,x_n}`, split chronologically into training
 
 ### Notation
 
-Rescaled-range Hurst estimate over subseries length `n`:
+Rescaled-range Hurst estimate over subseries length $n$:
 
-```text
-Y(t) = Σ_{i=1..t} (X(i) − x̄)
-R(n) = max(Y(1..n)) − min(Y(1..n))
-S(n) = sqrt( (1/n) Σ_{i=1..n} (x(i) − x̄)² )
-(R/S)(n) = R(n)/S(n)
-log((R/S)(n)) = H log(n) + c
-```
+$$Y(t)=\sum_{i=1}^{t}\left(X(i)-\bar x\right),\qquad R(n)=\max_{1\le t\le n}Y(t)-\min_{1\le t\le n}Y(t)$$
 
-`H < 0.5` anti-persistent, `H = 0.5` uncorrelated, `H > 0.5` persistent. Corrected Higuchi estimator with `kmax = 10`:
+$$S(n)=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(X(i)-\bar x\right)^2},\qquad \left(R/S\right)(n)=\frac{R(n)}{S(n)}$$
 
-```text
-L(k) = Σ_{m=1..k} (N−1)/(k² n_m) Σ_i |x_{m+ik} − x_{m+(i−1)k}|
-L(k) ~ k^(1−FD)   ⇒   FD = 1 − slope(log L, log k)
-```
+$$\log\left(\left(R/S\right)(n)\right)=H\log n+c$$
 
-Architecture rule, from the training series only:
+$H<0.5$ is anti-persistent, $H=0.5$ uncorrelated, $H>0.5$ persistent. The corrected Higuchi estimator with $k_{\max}=10$ is
 
-| Condition | Stacked widths |
+$$L(k)\sim k^{1-FD}\quad\Rightarrow\quad FD=1-\operatorname{slope}\left(\log L(k),\log k\right)$$
+
+with $FD\in[1,2]$ for time series. The architecture rule, applied from training-window descriptors only, is
+
+| Condition | Stacked GRU widths $U$ |
 |---|---|
-| `H > 0.7` or `FD > 1.6` | 256–128–64 |
-| `H > 0.6` | 128–64 |
-| `H < 0.4` | 32 |
-| otherwise | 64 |
+| $H>0.7$ or $FD>1.6$ | $(256,128,64)$ |
+| $H>0.6$ | $(128,64)$ |
+| $H<0.4$ | $(32)$ |
+| otherwise | $(64)$ |
 
-Published training-window values were `H = 0.7873` and `FD = 1.9330`, selecting 256–128–64. Legacy full-series values, disclosed but not used, were `H = 0.7399` and `FD = 1.9537`. The contribution is fractal-informed model selection, not a new GRU cell.
+Published training-window values were $H=0.7873$ and $FD=1.9330$, selecting $(256,128,64)$. Legacy full-series values, disclosed but not used, were $H=0.7399$ and $FD=1.9537$. The contribution is fractal-informed model selection, not a new GRU cell:
 
-Forecast metrics over `n` test points:
+$$r_t=\sigma\left(W_r\left[X_t,H_{t-1}\right]+b_r\right),\qquad z_t=\sigma\left(W_z\left[X_t,H_{t-1}\right]+b_z\right)$$
 
-```text
-MAE  = (1/n) Σ_i |y_i − ŷ_i|
-MAPE = (100/n) Σ_i |(y_i − ŷ_i) / y_i|
-RMSE = sqrt( (1/n) Σ_i (y_i − ŷ_i)² )
-R²   = 1 − RSS/TSS
-```
+$$\tilde h_t=\tanh\left(W_h\left[X_t,r_t\odot H_{t-1}\right]+b_h\right),\qquad H_t=\left(1-z_t\right)\odot H_{t-1}+z_t\odot\tilde h_t$$
 
-Leakage controls: sequential 75/25 split; fractal descriptors fitted on the training window before scaling; `log1p` then per-channel min–max scaling fitted on training rows only; 7-day rolling mean and standard deviation shifted so only past information is used; day-of-week as sine/cosine; `TimeSeriesSplit` with 5 folds for the tree model and 3 for neural models; chronological 15% validation tail with early stopping and restored best weights; test window touched once. Neural base channels are `value`, `dow_sin`, `dow_cos`, `roll7_mean`, `roll7_std`, `t_dow_sin`, `t_dow_cos`; the proposed model adds constant training-derived `hurst` and `fd` channels.
+Forecast metrics over $n$ test points:
+
+$$\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right|,\qquad \mathrm{MAPE}=\frac{100\%}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat y_i}{y_i}\right|$$
+
+$$\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat y_i\right)^2},\qquad R^2=1-\frac{\sum_i\left(y_i-\hat y_i\right)^2}{\sum_i\left(y_i-\bar y\right)^2}$$
+
+Leakage controls: sequential 75/25 split; fractal descriptors fitted on the training window before scaling; $\log(1+x)$ followed by per-channel min–max scaling fitted on training rows only; 7-day rolling mean and standard deviation shifted so only past information is used; day-of-week as sine/cosine; `TimeSeriesSplit` with 5 folds for the tree model and 3 for neural models; chronological 15% validation tail with early stopping and restored best weights; test window touched once. Neural base channels are `value`, `dow_sin`, `dow_cos`, `roll7_mean`, `roll7_std`, `t_dow_sin`, `t_dow_cos`; the proposed model adds constant training-derived $H$ and $FD$ channels.
 
 ### Implementation note
 
