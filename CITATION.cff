@@ -1,24 +1,38 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite it using these metadata."
+message: "If you use this code or results, you must cite paper below (CC BY 4.0 attribution requirement)."
 title: "Forecasting Daily Electricity Load using Machine Learning Approaches: Case Study in Indonesia"
 type: software
+license: CC-BY-4.0
+repository-code: "https://github.com/Kiky-41/Fractal-GRU-Load-Forecasting"
+version: "1.0.0"
+date-released: 2026-12-20
 authors:
   - family-names: "Raharjo"
     given-names: "Jangkung"
   - family-names: "Rizal"
     given-names: "Syamsul"
-  - family-names: "Nur Ikhsan"
-    given-names: "Rifki Rahman"
+  - family-names: "Ikhsan"
+    given-names: "Rifki Rahman Nur"
   - family-names: "Suyanto"
     given-names: "Suyanto"
   - family-names: "Ramadhan"
     given-names: "Ardiansyah"
-journal: "International Journal on Informatics Visualization"
-status: accepted
-abstract: "Fractal-guided GRU architecture selection with leakage-free Hurst exponent and Higuchi fractal dimension computation for daily electricity load forecasting. Code-only repository; no dataset included."
-keywords:
-  - "electricity load forecasting"
-  - "GRU"
-  - "fractal analysis"
-  - "time series"
-license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Forecasting Daily Electricity Load using Machine Learning Approaches: Case Study in Indonesia"
+  authors:
+    - family-names: "Raharjo"
+      given-names: "Jangkung"
+    - family-names: "Rizal"
+      given-names: "Syamsul"
+    - family-names: "Ikhsan"
+      given-names: "Rifki Rahman Nur"
+    - family-names: "Suyanto"
+      given-names: "Suyanto"
+    - family-names: "Ramadhan"
+      given-names: "Ardiansyah"
+  journal: "International Journal on Informatics Visualization (JOIV)"
+  year: 2027
+  volume: 11
+  issue: 3
+  notes: "Accepted 7 November 2026; scheduled for Vol. 11 No. 3, May 2027. DOI not yet assigned."
