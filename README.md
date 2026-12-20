@@ -43,67 +43,67 @@ python -m unittest discover -s tests -v
 
 ## Method and notation
 
-Let daily series be \(D = \{x_1,\ldots,x_n\}\), split chronologically into training and test windows. Published experiment used \(n=365\), \(N_{tr}=273\), \(N_{te}=92\), and lag \(L=10\). Every test day reuses preceding observations as context, yielding exactly 92 forecasts.
+Let daily series be $D = \{x_1,\ldots,x_n\}$, split chronologically into training and test windows. Published experiment used $n=365$, $N_{tr}=273$, $N_{te}=92$, and lag $L=10$. Every test day reuses preceding observations as context, yielding exactly 92 forecasts.
 
 ### Fractal descriptors
 
-For subseries length \(n\), cumulative mean-centered deviation is
+For subseries length $n$, cumulative mean-centered deviation is
 
-\[
+$$
 Y(t)=\sum_{i=1}^{t}(X(i)-\bar{x}).
-\]
+$$
 
 Range and standard deviation are
 
-\[
+$$
 R(n)=\max(Y(1),\ldots,Y(n))-\min(Y(1),\ldots,Y(n)),
-\]
+$$
 
-\[
+$$
 S(n)=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(x(i)-\bar{x})^2}.
-\]
+$$
 
 Rescaled range obeys
 
-\[
+$$
 (R/S)(n)=R(n)/S(n),\qquad \log((R/S)(n))=H\log(n)+c,
-\]
+$$
 
-where slope \(H\) is Hurst exponent. Classical interpretation: \(H<0.5\) anti-persistent, \(H=0.5\) uncorrelated, \(H>0.5\) persistent.
+where slope $H$ is Hurst exponent. Classical interpretation: $H<0.5$ anti-persistent, $H=0.5$ uncorrelated, $H>0.5$ persistent.
 
 Corrected Higuchi estimator uses
 
-\[
+$$
 L(k)=\sum_{m=1}^{k}\frac{N-1}{k^2 n_m}\sum_i|x_{m+ik}-x_{m+(i-1)k}|,
-\]
+$$
 
-with \(L(k)\sim k^{1-FD}\), hence \(FD=1-\text{slope}(\log L,\log k)\). Code uses `kmax=10`.
+with $L(k)\sim k^{1-FD}$, hence $FD=1-\text{slope}(\log L,\log k)$. Code uses `kmax=10`.
 
 Architecture rule, computed from training series only:
 
-1. \(H>0.7\) or \(FD>1.6\): stacked GRU 256–128–64.
-2. Else if \(H>0.6\): stacked GRU 128–64.
-3. Else if \(H<0.4\): single GRU 32.
+1. $H>0.7$ or $FD>1.6$: stacked GRU 256–128–64.
+2. Else if $H>0.6$: stacked GRU 128–64.
+3. Else if $H<0.4$: single GRU 32.
 4. Otherwise: single GRU 64.
 
-Published training-window values were \(H=0.7873\) and \(FD=1.9330\), selecting 256–128–64. Legacy full-series values, disclosed but not used, were \(H=0.7399\) and \(FD=1.9537\).
+Published training-window values were $H=0.7873$ and $FD=1.9330$, selecting 256–128–64. Legacy full-series values, disclosed but not used, were $H=0.7399$ and $FD=1.9537$.
 
 ### Forecast metrics
 
-For observations \(y_i\), forecasts \(\hat y_i\), and \(n\) test points:
+For observations $y_i$, forecasts $\hat y_i$, and $n$ test points:
 
-\[
+$$
 MAE=\frac{1}{n}\sum_i|y_i-\hat y_i|,
-\]
+$$
 
-\[
+$$
 MAPE=\frac{100\%}{n}\sum_i\left|\frac{y_i-\hat y_i}{y_i}\right|,
-\]
+$$
 
-\[
+$$
 RMSE=\sqrt{\frac{1}{n}\sum_i(y_i-\hat y_i)^2},
 \qquad R^2=1-\frac{RSS}{TSS}.
-\]
+$$
 
 ## Leakage-safe protocol
 
