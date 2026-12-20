@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Round 4 revision pipeline - JOIV
-"Forecasting Daily Electricity Load using Machine Learning Approaches:
- Case Study in Indonesia"
+Forecasting Daily Electricity Load using Machine Learning Approaches:
+Case Study in Indonesia
 
-Design goals (map directly to Round-4 reviewer comments):
+Design goals:
   A1  exact data accounting: 365 -> 273 train / 92 test -> 92 forecast samples
   A2  explicit, replicable fractal -> architecture decision rule (thresholds)
   A3/A5 one canonical pipeline => one canonical set of numbers
@@ -20,7 +19,7 @@ Design goals (map directly to Round-4 reviewer comments):
   B6  positioning: fractal-informed model selection (ablation as evidence)
 
 Stages ( --stage ):
-  data | tune | final | stats | figures | all
+  data | tune | tune_nn | final | stats | figures | all
 """
 
 import argparse
@@ -1271,7 +1270,11 @@ def main():
     global DATA_PATH, RESULTS_DIR, FIGURES_DIR
     global DATE_COLUMN, TARGET_COLUMN, SHEET_NAME
 
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(
+        description="Fractal-guided GRU forecasting of a daily electricity-load series. "
+                    "Run --stage data first to validate inputs, then --stage all for the full pipeline.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("--input", required=True, type=Path,
                     help="daily load CSV/XLSX/XLS file")
     ap.add_argument("--date-column", required=True,

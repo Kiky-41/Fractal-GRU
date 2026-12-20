@@ -6,3 +6,5 @@ statsmodels>=0.14
 xgboost>=2.1
 openpyxl>=3.1
 matplotlib>=3.8
+# Neural stages (`tune_nn`, `final`) import TensorFlow lazily; skip it if you only run `data`/`stats`.
+tensorflow>=2.16

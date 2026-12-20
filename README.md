@@ -33,7 +33,7 @@ python run_forecasting.py \
   --stage all
 ```
 
-For Excel, add `--sheet Sheet2` or a zero-based sheet index. Stages: `data`, `tune`, `tune_nn`, `final`, `stats`, `figures`, `all`. Full tuning and 10-seed neural training are computationally expensive.
+For Excel, add `--sheet Sheet2` or a zero-based sheet index. Stages: `data`, `tune`, `tune_nn`, `final`, `stats`, `figures`, `all`. Full tuning and 10-seed neural training are computationally expensive. Neural stages import TensorFlow lazily; `data` and `stats` run without it.
 
 Quick self-check:
 
