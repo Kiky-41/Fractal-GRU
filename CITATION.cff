@@ -13,8 +13,9 @@ authors:
     given-names: "Suyanto"
   - family-names: "Ramadhan"
     given-names: "Ardiansyah"
-repository-code: "https://github.com/placeholder/Fractal-GRU-Load-Forecasting"
-abstract: "Forecasting Daily Electricity Load using Machine Learning Approaches: Case Study in Indonesia"
+journal: "International Journal on Informatics Visualization"
+status: accepted
+abstract: "Fractal-guided GRU architecture selection with leakage-free Hurst exponent and Higuchi fractal dimension computation for daily electricity load forecasting. Code-only repository; no dataset included."
 keywords:
   - "electricity load forecasting"
   - "GRU"
