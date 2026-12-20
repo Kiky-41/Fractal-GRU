@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using these metadata."
+title: "Forecasting Daily Electricity Load using Machine Learning Approaches: Case Study in Indonesia"
+type: software
+authors:
+  - family-names: "Raharjo"
+    given-names: "Jangkung"
+  - family-names: "Rizal"
+    given-names: "Syamsul"
+  - family-names: "Nur Ikhsan"
+    given-names: "Rifki Rahman"
+  - family-names: "Suyanto"
+    given-names: "Suyanto"
+  - family-names: "Ramadhan"
+    given-names: "Ardiansyah"
+repository-code: "https://github.com/placeholder/Fractal-GRU-Load-Forecasting"
+abstract: "Forecasting Daily Electricity Load using Machine Learning Approaches: Case Study in Indonesia"
+keywords:
+  - "electricity load forecasting"
+  - "GRU"
+  - "fractal analysis"
+  - "time series"
+license: CC-BY-4.0
