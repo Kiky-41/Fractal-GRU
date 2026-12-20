@@ -16,7 +16,7 @@ Accurate electricity load forecasting is critical for maintaining the reliabilit
 
 ## Proposed method
 
-Let the daily series be `D = {x_1,…,x_n}`, split chronologically into training and test windows. The published experiment used `n = 365`, `N_tr = 273`, `N_te = 92`, and lag `L = 10`. Every test day reuses preceding observations as context, yielding exactly 92 forecasts. The Hurst exponent and Higuchi fractal dimension come from the training window only and drive the stacked-GRU depth and width; no test observation enters scaling, architecture choice, or tuning.
+Let the daily series be $D=\{x_1,\dots,x_n\}$, split chronologically into training and test windows. The published experiment used $n=365$, $N_{\mathrm{tr}}=273$, $N_{\mathrm{te}}=92$, and lag $L=10$. Every test day reuses preceding observations as context, yielding exactly 92 forecasts. The Hurst exponent and Higuchi fractal dimension come from the training window only and drive the stacked-GRU depth and width; no test observation enters scaling, architecture choice, or tuning.
 
 ### Notation
 
