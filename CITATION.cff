@@ -3,7 +3,7 @@ message: "If you use this code or results, you must cite paper below (CC BY 4.0 
 title: "Forecasting Daily Electricity Load using Machine Learning Approaches: Case Study in Indonesia"
 type: software
 license: CC-BY-4.0
-repository-code: "https://github.com/Kiky-41/Fractal-GRU-Load-Forecasting"
+repository-code: "https://github.com/Kiky-41/Fractal-GRU"
 version: "1.0.0"
 date-released: 2026-12-20
 authors:
