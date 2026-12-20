@@ -132,11 +132,15 @@ GRU + Fractal has the lowest average peak error but is not best on every peak da
 
 ### Statistical tests
 
-Friedman over 92 daily absolute-error blocks and five models: `χ² = 86.1739`, `p = 8.548×10⁻18`; Nemenyi critical difference at `α = 0.05` is `0.8993`. Mean ranks: ARIMA 4.337, XGBoost 2.793, GRU 2.837, LSTM 2.609, GRU + Fractal 2.424.
+Friedman over $n=92$ daily absolute-error blocks and $k=5$ models:
+
+$$\chi^2_F=\frac{12}{nk(k+1)}\sum_{j=1}^{k}\left(R_j-\frac{n(k+1)}{2}\right)^2,\qquad \mathrm{CD}=q_{\alpha}\sqrt{\frac{k(k+1)}{6n}}$$
+
+Result: $\chi^2 = 86.1739$, $p = 8.548\times10^{-18}$; Nemenyi critical distance at $\alpha = 0.05$ is $0.8993$. Mean ranks: ARIMA 4.337, XGBoost 2.793, GRU 2.837, LSTM 2.609, GRU + Fractal 2.424.
 
 Nemenyi separates ARIMA from all four other models. GRU versus GRU + Fractal gives mean ranks `2.837` versus `2.424` with `p = 0.7202`, so that pair is not significant after family-wise correction; the same holds for the remaining pairs among XGBoost, LSTM, GRU, and GRU + Fractal.
 
-Diebold–Mariano, GRU versus GRU + Fractal: absolute-error statistic `2.8353`, `p = 0.0046`; squared-error statistic `2.3018`, `p = 0.0213`. Ljung–Box at lag 10: ARIMA `< 0.0001` and LSTM `0.0005` retain autocorrelation, while XGBoost `0.5267`, GRU `0.2786` and GRU + Fractal `0.4570` are consistent with white noise. DM separates GRU + Fractal from GRU, Nemenyi does not, so the claim is consistent numerical improvement on this window rather than universal superiority.
+Diebold–Mariano: $\;\mathrm{DM}=\bar d/\sqrt{\hat\sigma^2_{\mathrm{HAC}}/n}$ with $d_t$ the per-day loss differential. GRU versus GRU + Fractal gives absolute-error statistic `2.8353`, `p = 0.0046`, and squared-error statistic `2.3018`, `p = 0.0213`. Ljung–Box at lag 10: ARIMA `< 0.0001` and LSTM `0.0005` retain autocorrelation, while XGBoost `0.5267`, GRU `0.2786` and GRU + Fractal `0.4570` are consistent with white noise. DM separates GRU + Fractal from GRU, Nemenyi does not, so the claim is consistent numerical improvement on this window rather than universal superiority.
 
 ### Result workbooks
 
